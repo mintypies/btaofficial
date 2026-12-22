@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bta-canvas: #09090d;
+    --bta-surface: #111219;
+    --bta-surface-elevated: #171924;
+    --bta-jet: #050507;
+    --bta-sapphire: #3b6ef6;
+    --bta-gold: #c9a45c;
+    --bta-gold-bright: #e3c17c;
+    --bta-ink: #ffffff;
+    --bta-muted: #9aa3b2;
+  }
+
+  html {
+    background-color: var(--bta-canvas);
+    color: var(--bta-ink);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bta-canvas);
+    color: var(--bta-ink);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #c9a45c;
+    color: #09090d;
+  }
+}
+
+.font-display {
+  font-family: 'Archivo Black', 'Syne', sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.font-syne {
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-sans-ui {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dual-layer vertical rolling text button (inspired by madetodisrupt.com) */
+.bta-roll-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.bta-roll-track {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  height: 1.25em;
+  overflow: hidden;
+  line-height: 1.25em;
+}
+
+.bta-roll-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 1.25em;
+  transition: transform 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bta-roll-btn:hover .bta-roll-label,
+.bta-roll-btn:focus-visible .bta-roll-label {
+  transform: translateY(-100%);
+}
+
+/* Kinetic horizontal & diagonal marquees */
+@keyframes bta-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes bta-marquee-reverse {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes bta-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.bta-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: bta-marquee 30s linear infinite;
+  will-change: transform;
+}
+
+.bta-marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: bta-marquee-reverse 34s linear infinite;
+  will-change: transform;
+}
+
+.bta-marquee-track:hover,
+.bta-marquee-track-reverse:hover {
+  animation-play-state: paused;
+}
+
+.bta-spin-slow {
+  animation: bta-spin-slow 24s linear infinite;
+}
+
+/* Hide native scrollbars on custom cinema strips */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .bta-marquee-track,
+  .bta-marquee-track-reverse,
+  .bta-spin-slow {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
